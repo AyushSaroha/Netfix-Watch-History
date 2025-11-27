@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Netflix Watch History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #e50914;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    select, button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #e50914;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #b2070f;
+    }
+
+    iframe {
+      width: 90%;
+      height: 400px;
+      border: none;
+      background-color: #1f1f1f;
+      margin-top: 20px;
+      color: white;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Netflix Watch History</h1>
+
+  <!-- Watch Show Form -->
+  <form method="GET" action="/cgi-bin/watch_history.cgi" target="historyFrame">
+    <select name="show" required>
+      <option value="">Select a show</option>
+      <option value="War">War</option>
+      <option value="Dark knight">Dark</option>
+      <option value="Stranger Things">Stranger Things</option>
+      <option value="Squid Game">Squid Game</option>
+    </select>
+    <input type="hidden" name="op" value="watch">
+    <button type="submit">Watch</button>
+  </form>
+
+  <!-- Button Group for Other Operations -->
+  <div class="button-group">
+    <!-- Undo -->
+    <form method="GET" action="/cgi-bin/watch_history.cgi" target="historyFrame">
+      <input type="hidden" name="op" value="undo">
+      <button type="submit">Undo Last Watch</button>
+    </form>
+
+    <!-- Clear -->
+    <form method="GET" action="/cgi-bin/watch_history.cgi" target="historyFrame">
+      <input type="hidden" name="op" value="clear">
+      <button type="submit">Clear Watch History</button>
+    </form>
+
+    <!-- Show History -->
+    <form method="GET" action="/cgi-bin/watch_history.cgi" target="historyFrame">
+      <input type="hidden" name="op" value="show">
+      <button type="submit">Show History</button>
+    </form>
+  </div>
+
+  <!-- Iframe to Display Watch History -->
+  <h2>Your Watch History</h2>
+  <iframe name="historyFrame" src="/cgi-bin/watch_history.cgi?op=show"></iframe>
+
+</body>
+</html>
